@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResolveIt | Complaint Management Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-brand">
+      <div class="brand-logo">R</div>
+      <div><b>ResolveIt</b><small>COMPLAINT MANAGEMENT PORTAL</small></div>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Login</button>
+        <button class="auth-tab" data-auth-tab="register">Create account</button>
+      </div>
+      <div id="loginPanel">
+        <h1>Welcome back</h1>
+        <p class="subtext">Log in to submit and track your complaints.</p>
+        <form id="loginForm">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" required placeholder="you@example.com">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" required placeholder="Enter your password">
+          <button class="btn primary full" type="submit">Login to portal <span>→</span></button>
+        </form>
+      </div>
+      <div id="registerPanel" class="hidden">
+        <h1>Create your account</h1>
+        <p class="subtext">Register to raise and monitor complaints.</p>
+        <form id="registerForm">
+          <label for="registerName">Full name</label>
+          <input id="registerName" required placeholder="Your full name">
+          <label for="registerEmail">Email address</label>
+          <input id="registerEmail" type="email" required placeholder="you@example.com">
+          <label for="registerRole">Account type</label>
+          <select id="registerRole" required>
+            <option value="user">Student / User</option>
+            <option value="admin">Administrator</option>
+          </select>
+          <div id="adminCodeWrap" class="hidden">
+            <label for="adminCode">Administrator setup code</label>
+            <input id="adminCode" type="password" placeholder="Enter administrator setup code">
+            <small class="help-text">For this classroom prototype, use setup code <b>ADMIN2026</b>.</small>
+          </div>
+          <label for="registerPassword">Create password</label>
+          <input id="registerPassword" type="password" minlength="6" required placeholder="At least 6 characters">
+          <button class="btn primary full" type="submit">Create account <span>→</span></button>
+        </form>
+      </div>
+      <p class="auth-foot">Your complaints, all in one place.</p>
+    </div>
+    <p class="auth-disclaimer">Student project website · Data is stored in this browser</p>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-logo small-logo">R</div><div><b>ResolveIt</b><small>SUPPORT PORTAL</small></div></div>
+      <div class="side-caption">MENU</div>
+      <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-link" data-page="complaints"><span>▤</span> <span class="nav-text">My Complaints</span></button>
+      <button class="nav-link" data-page="newComplaint"><span>＋</span> Submit Complaint</button>
+      <div id="adminNav" class="hidden">
+        <div class="side-caption">ADMINISTRATION</div>
+        <button class="nav-link" data-page="manage"><span>☷</span> Manage All Cases</button>
+        <button class="nav-link" data-page="departments"><span>▥</span> Departments</button>
+        <button class="nav-link" data-page="reports"><span>▧</span> Reports</button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="user-mini"><div class="avatar" id="sideAvatar">U</div><div><b id="sideName">User</b><small id="sideRole">Student</small></div></div>
+        <button class="nav-link logout" id="logoutBtn"><span>⇥</span> Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">COMPLAINT MANAGEMENT</span><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions">
+          <button id="notificationBtn" class="icon-btn" title="Notifications">♧<span id="notificationDot" class="notification-dot hidden"></span></button>
+          <div class="top-user"><div class="avatar" id="topAvatar">U</div><div><b id="topName">User</b><small id="topRole">Student</small></div></div>
+        </div>
+      </header>
+
+      <section id="dashboardPage" class="page active">
+        <div class="welcome-row"><div><h2 id="welcomeTitle">Welcome</h2><p>Here is an overview of your complaint activity.</p></div><button class="btn primary" data-go="newComplaint">＋ New complaint</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Total complaints</span><strong id="totalCount">0</strong><small>Registered complaints</small></article>
+          <article class="stat-card"><span>Pending</span><strong id="pendingCount">0</strong><small>Waiting for action</small></article>
+          <article class="stat-card"><span>In progress</span><strong id="progressCount">0</strong><small>Being handled</small></article>
+          <article class="stat-card"><span>Resolved</span><strong id="resolvedCount">0</strong><small>Successfully closed</small></article>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h3 id="recentHeading">Your recent complaints</h3><p>Track the latest updates to your cases.</p></div><button class="text-btn" data-go="complaints">View all →</button></div>
+          <div class="table-wrap"><table><thead><tr><th>COMPLAINT</th><th>DATE</th><th>PRIORITY</th><th>STATUS</th><th></th></tr></thead><tbody id="recentTable"></tbody></table></div>
+          <div id="emptyRecent" class="empty hidden">You haven't submitted any complaints yet. Select “Submit Complaint” to get started.</div>
+        </div>
+      </section>
+
+      <section id="newComplaintPage" class="page">
+        <div class="page-intro"><h2>Submit a complaint</h2><p>Give us the details so your issue can be directed to the right department.</p></div>
+        <form id="complaintForm" class="panel form-panel">
+          <h3>Complainant information</h3>
+          <div class="form-grid">
+            <div><label>Your name</label><input id="complaintName" readonly></div>
+            <div><label>Your email</label><input id="complaintEmail" readonly></div>
+          </div>
+          <h3>Complaint details</h3>
+          <div class="form-grid">
+            <div><label for="complaintTitle">Complaint title *</label><input id="complaintTitle" required maxlength="100" placeholder="Short title for your issue"></div>
+            <div><label for="category">Category *</label><select id="category" required><option value="">Select category</option><option>Academic</option><option>Hostel</option><option>Infrastructure</option><option>Transport</option><option>Fees & Finance</option><option>IT Support</option><option>Other</option></select></div>
+            <div><label for="department">Department *</label><select id="department" required></select></div>
+            <div><label for="priority">Priority *</label><select id="priority" required><option>Low</option><option selected>Medium</option><option>High</option><option>Urgent</option></select></div>
+          </div>
+          <label for="description">Describe your complaint *</label>
+          <textarea id="description" rows="5" required placeholder="Explain what happened and what outcome you expect..."></textarea>
+          <label for="attachments">Attach documents or images (optional)</label>
+          <input id="attachments" type="file" multiple accept="image/*,.pdf,.doc,.docx">
+          <small class="help-text">This frontend version records selected file names. Actual file uploads require a server.</small>
+          <div class="form-actions"><button type="button" class="btn light" data-go="dashboard">Cancel</button><button class="btn primary" type="submit">Submit complaint →</button></div>
+        </form>
+      </section>
+
+      <section id="complaintsPage" class="page">
+        <div class="page-intro"><h2>My complaints</h2><p>Search and track the complaints you have submitted.</p></div>
+        <div class="panel filters"><input id="userSearch" placeholder="Search by complaint ID or title"><select id="userStatus"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option><option>Rejected</option></select></div>
+        <div id="userComplaintList" class="case-list"></div>
+      </section>
+
+      <section id="managePage" class="page">
+        <div class="page-intro"><h2>Manage all complaints</h2><p>Review, assign and update cases submitted by portal users.</p></div>
+        <div class="panel filters admin-filters"><input id="adminSearch" placeholder="Search ID, title or complainant"><select id="adminStatus"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option><option>Rejected</option></select><select id="adminDepartment"><option value="">All departments</option></select><select id="adminPriority"><option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select></div>
+        <div class="admin-workflow-note"><b>Administrator workspace</b><span>Review each case, assign a department and staff member, change its status, and record the resolution action.</span></div>
+        <div id="adminComplaintList" class="case-list"></div>
+      </section>
+
+      <section id="departmentsPage" class="page">
+        <div class="page-intro"><h2>Department management</h2><p>Create departments and see how many complaints are assigned to each.</p></div>
+        <form id="departmentForm" class="panel add-dept"><div><label for="newDepartment">Department name</label><input id="newDepartment" required placeholder="Enter department name"></div><button class="btn primary">＋ Add department</button></form>
+        <div id="departmentList" class="department-grid"></div>
+      </section>
+
+      <section id="reportsPage" class="page">
+        <div class="page-intro"><h2>Reports and analytics</h2><p>Live summary based on complaints currently stored in the portal.</p></div>
+        <div class="stats-grid three-stats"><article class="stat-card"><span>Resolution rate</span><strong id="resolutionRate">0%</strong></article><article class="stat-card"><span>Urgent complaints</span><strong id="urgentCount">0</strong></article><article class="stat-card"><span>Open complaints</span><strong id="openCount">0</strong></article></div>
+        <div class="panel"><div class="panel-head"><div><h3>Complaints by department</h3><p>Distribution of all registered cases.</p></div><button class="btn light" id="exportBtn">↓ Export CSV</button></div><div id="reportBars" class="bars"></div></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal panel"><div class="modal-head"><div><span class="eyebrow">COMPLAINT DETAILS</span><h2 id="modalTitle">Complaint</h2></div><button id="closeModal" class="close-btn">×</button></div><div id="modalContent"></div></div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
